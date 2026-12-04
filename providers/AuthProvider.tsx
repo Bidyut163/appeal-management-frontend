@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { apiFetch } from '@/lib/api';
 import { useAuthStore } from '@/stores/authStore';
 import { usePathname } from 'next/navigation';
+import DashboardSkeleton from '@/components/layout/dashboard-skeleton';
 
 type Props = {
     children: React.ReactNode;
@@ -43,7 +44,7 @@ export default function AuthProvider({ children }: Props) {
     if (isPublicRoute) return children;
 
     if (isLoading) {
-        return <div>Loading...</div>;
+        return <DashboardSkeleton />;
     }
 
     return children;
